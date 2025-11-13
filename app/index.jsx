@@ -29,8 +29,18 @@ export default function Index() {
     return (
       <View style={styles.card}>
         <Image source={{ uri: item.thumbnail }} style={styles.image} />
+
         <View style={styles.info}>
           <Text style={styles.title}>{item.title}</Text>
+          <Text style={styles.desc} numberOfLines={2}>
+            {item.description}
+          </Text>
+
+          <View style={styles.row}>
+            <Text style={styles.price}>${item.price}</Text>
+            <Text style={styles.rating}>⭐ {item.rating}</Text>
+          </View>
+
           <TouchableOpacity
             onPress={() => toggleFavourite(item)}
             style={[
@@ -38,7 +48,7 @@ export default function Index() {
               { backgroundColor: isFav ? "tomato" : "#ccc" },
             ]}
           >
-            <Text style={{ color: "white" }}>{isFav ? "Favourite" : "add to favourites"}</Text>
+            <Text style={{ color: "white" }}>{isFav ? "❤️" : "🤍"}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -46,9 +56,9 @@ export default function Index() {
   };
 
   return (
-    <View style={styles.center}>
+    <View style={styles.container}>
       {loading ? (
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color="black" />
       ) : (
         <FlatList
           data={products}
@@ -61,20 +71,50 @@ export default function Index() {
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, justifyContent: "center" },
+  container: { flex: 1, backgroundColor: "#fff", padding: 10 },
   card: {
-    marginVertical: 6,
     backgroundColor: "#f9f9f9",
     borderRadius: 10,
+    marginBottom: 12,
     overflow: "hidden",
+    elevation: 2,
   },
-  image: { width: "100%", height: 150 },
+  image: {
+    width: "100%",
+    height: 180,
+  },
   info: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
     padding: 10,
   },
-  title: { fontSize: 16, fontWeight: "600", flex: 1, marginRight: 10 },
-  favButton: { padding: 8, borderRadius: 20 },
+  title: {
+    fontSize: 18,
+    fontWeight: "700",
+    marginBottom: 4,
+  },
+  desc: {
+    fontSize: 14,
+    color: "#555",
+    marginBottom: 8,
+  },
+  row: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 10,
+  },
+  price: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#1a73e8",
+  },
+  rating: {
+    fontSize: 16,
+    fontWeight: "500",
+    color: "#f5a623",
+  },
+  favButton: {
+    alignSelf: "flex-end",
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 20,
+  },
 });

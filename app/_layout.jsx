@@ -7,7 +7,7 @@ export default function RootLayout() {
     <FavouritesProvider>
       <Tabs
         screenOptions={{
-          tabBarActiveTintColor: "tomato",
+          tabBarActiveTintColor: "red",
           tabBarInactiveTintColor: "gray",
         }}
       >
@@ -29,6 +29,27 @@ export default function RootLayout() {
             ),
           }}
         />
+
+        <Tabs.Screen
+          name="alert"
+          options={{
+            title: "Alert",
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="alert-outline" color={color} size={size} />
+            ),
+          }}
+        />
+
+        <Tabs.Screen
+          name="info"
+          options={{
+            title: "Info",
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="info-outline" color={color} size={size} />
+            ),
+          }}
+        />
+
       </Tabs>
     </FavouritesProvider>
   );
